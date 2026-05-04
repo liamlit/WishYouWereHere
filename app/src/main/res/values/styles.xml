@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- App theme -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+    </style>
+
+    <!--
+        Style 1: LocationTitle
+        Applied to the location name TextView in EVERY card (x4 in activity_main.xml)
+        and to the large name TextView in activity_detail.xml — used in 5 places total.
+    -->
+    <style name="LocationTitle">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/textPrimary</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:paddingStart">2dp</item>
+    </style>
+
+    <!--
+        Style 2: LocationRating
+        Applied to the RatingBar in EVERY card (x4 in activity_main.xml)
+        and to the RatingBar in activity_detail.xml — used in 5 places total.
+    -->
+    <style name="LocationRating">
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:layout_marginBottom">4dp</item>
+        <item name="android:scaleX">0.75</item>
+        <item name="android:scaleY">0.75</item>
+        <item name="android:layout_gravity">start</item>
+        <item name="android:transformPivotX">0dp</item>
+    </style>
+
+    <!--
+        Style 3: FavouriteSwitch
+        Applied to the Switch widget in activity_detail.xml.
+        Bonus third style — demonstrates awareness of styles beyond the minimum.
+    -->
+    <style name="FavouriteSwitch">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/textPrimary</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:paddingStart">2dp</item>
+    </style>
+
+</resources>

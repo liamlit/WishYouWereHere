@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Detail Activity layout.
+    Uses a ScrollView > ConstraintLayout to show full location information.
+    Includes a Switch widget (non-TextView) for the favourite status.
+-->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <!-- Large location photo at the top -->
+        <ImageView
+            android:id="@+id/imageDetail"
+            android:layout_width="0dp"
+            android:layout_height="220dp"
+            android:scaleType="centerCrop"
+            android:contentDescription="@string/cd_location_image"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Location name -->
+        <TextView
+            android:id="@+id/textDetailName"
+            style="@style/LocationTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textSize="22sp"
+            app:layout_constraintTop_toBottomOf="@id/imageDetail"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- City / state / country -->
+        <TextView
+            android:id="@+id/textDetailCity"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textSize="14sp"
+            android:textColor="@color/textSecondary"
+            app:layout_constraintTop_toBottomOf="@id/textDetailName"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Divider -->
+        <View
+            android:id="@+id/divider"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_marginTop="12dp"
+            android:background="@color/divider"
+            app:layout_constraintTop_toBottomOf="@id/textDetailCity"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Last visited label -->
+        <TextView
+            android:id="@+id/labelVisited"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/label_last_visited"
+            android:textStyle="bold"
+            android:textColor="@color/textPrimary"
+            android:textSize="13sp"
+            app:layout_constraintTop_toBottomOf="@id/divider"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <!-- Last visited value -->
+        <TextView
+            android:id="@+id/textDetailVisited"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginStart="8dp"
+            android:textSize="13sp"
+            android:textColor="@color/textSecondary"
+            app:layout_constraintTop_toBottomOf="@id/divider"
+            app:layout_constraintStart_toEndOf="@id/labelVisited"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBaseline_toBaselineOf="@id/labelVisited" />
+
+        <!-- Rating label -->
+        <TextView
+            android:id="@+id/labelRating"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/label_rating"
+            android:textStyle="bold"
+            android:textColor="@color/textPrimary"
+            android:textSize="13sp"
+            app:layout_constraintTop_toBottomOf="@id/labelVisited"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <!-- RatingBar — indicator only, shows the rating value -->
+        <RatingBar
+            android:id="@+id/ratingBarDetail"
+            style="@style/LocationRating"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:isIndicator="true"
+            android:numStars="5"
+            android:stepSize="0.5"
+            app:layout_constraintTop_toTopOf="@id/labelRating"
+            app:layout_constraintBottom_toBottomOf="@id/labelRating"
+            app:layout_constraintStart_toEndOf="@id/labelRating" />
+
+        <!-- Switch — non-TextView widget for favourite status -->
+        <Switch
+            android:id="@+id/switchFavourite"
+            style="@style/FavouriteSwitch"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/label_favourite"
+            app:layout_constraintTop_toBottomOf="@id/labelRating"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</ScrollView>
