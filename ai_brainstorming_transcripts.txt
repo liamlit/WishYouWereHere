@@ -1,0 +1,234 @@
+APPENDIX A: GENERATIVE AI BRAINSTORMING TRANSCRIPTS
+COS30017 Pass Task 2A: Wish You Were Here
+Tool used: Anthropic's Claude
+
+The exchanges below are from brainstorming sessions used to plan the
+app and structure the spike report. They are included to satisfy the
+unit's AI acknowledgement requirement.
+
+================================================================
+EXCHANGE 1
+Topic: Picking the four locations
+================================================================
+
+PROMPT:
+need four locations for the wish you were here app, im in
+australia, what would make a good spread
+
+RESPONSE (summarised):
+Suggested aiming for variety in landscape type so the four images
+look distinct in the grid: one outback, one underwater or coastal,
+one urban, one coastal cliffs. Floated Uluru, Great Barrier Reef,
+Sydney Opera House and Twelve Apostles as a starting point because
+they are visually different from each other and the imagery is easy
+to find under reusable licences.
+
+OUTCOME:
+Used the suggested four locations.
+
+================================================================
+EXCHANGE 2
+Topic: Whether to use GridLayout or RecyclerView
+================================================================
+
+PROMPT:
+for four hardcoded location cards is gridlayout fine or do i need
+recyclerview
+
+RESPONSE (summarised):
+For four static items, GridLayout is the simpler choice and keeps
+the code shorter because there is no adapter to write. RecyclerView
+is the right call when the list is dynamic, large, or scrolls,
+because of view recycling. For a fixed four-item grid that does not
+scroll, the overhead of an adapter is not worth it. Mentioned that
+if the assignment ever expanded to user-added entries, RecyclerView
+would be the natural follow-up, which is why it ended up in the
+recommendations section.
+
+OUTCOME:
+Used GridLayout, flagged RecyclerView as a future improvement.
+
+================================================================
+EXCHANGE 3
+Topic: Parcelable vs Serializable
+================================================================
+
+PROMPT:
+why parcelable and not serializable, want to be able to explain
+this in the report
+
+RESPONSE (summarised):
+Walked through the difference: Serializable is a Java standard that
+uses reflection to figure out how to flatten the object, which is
+slow and creates a lot of garbage objects on a mobile device.
+Parcelable is Android's own interface, written for the Binder IPC
+system that activities use to talk to each other. It is significantly
+faster and does not write to disk, which matches the assignment's
+"in memory only" requirement. The trade-off is that Parcelable
+normally needs boilerplate, which is what the kotlin-parcelize plugin
+solves with the @Parcelize annotation.
+
+OUTCOME:
+Wrote the Parcelable section of the report explaining the same
+points in my own words. Used @Parcelize in the actual code.
+
+================================================================
+EXCHANGE 4
+Topic: How to structure the spike report
+================================================================
+
+PROMPT:
+how granular should the knowledge gaps section be, six gaps or
+three big ones
+
+RESPONSE (summarised):
+Suggested matching the bullet count in the Goals list, so each gap
+in the goals breakdown becomes a numbered section in the Knowledge
+Gaps part of the report. That way the report has a clear spine
+running through it. Recommended ordering them in the same sequence
+a developer would actually tackle them: data model first, then
+moving data between activities, then the layout, then widgets, then
+styling, then language-level polish.
+
+OUTCOME:
+Followed that structure exactly. Six knowledge gaps in the same
+order as the Goals list.
+
+================================================================
+EXCHANGE 5
+Topic: Scope functions, picking apply vs let
+================================================================
+
+PROMPT:
+keep mixing up apply and let, when do i use which
+
+RESPONSE (summarised):
+Distinction comes down to two questions. First, how do you want to
+refer to the object inside the block: as "this" (apply) or as "it"
+(let). Second, what should the call return: the original object
+(apply) or whatever the block produced (let). So apply is for
+configuring something you just made and want back ready to use,
+which is the Intent and view setup pattern. let is for transforming
+a value or running code on a non-null, usually combined with the
+safe call operator as someValue?.let { ... }.
+
+OUTCOME:
+Used apply for Intent setup and view configuration in the actual
+code. Wrote the scope functions knowledge gap explaining the same
+distinction.
+
+================================================================
+EXCHANGE 6
+Topic: Two styles in two places
+================================================================
+
+PROMPT:
+brief says two styles in two places, what would actually make sense
+in this app rather than just inventing two for the sake of it
+
+RESPONSE (summarised):
+The natural candidates are the location title text and the rating
+widget, because both appear on the main screen under each card and
+again on the detail screen. Pulling them out as styles is genuine
+deduplication rather than ticking a box. Suggested inheriting from
+TextAppearance.AppCompat.Subhead for the title and
+Widget.AppCompat.RatingBar.Small for the rating, so the styles do
+not start from scratch and still play nicely with the AppCompat theme.
+
+OUTCOME:
+Defined LocationTitle and LocationRating styles, applied each in
+both activity_main.xml and activity_detail.xml.
+
+================================================================
+EXCHANGE 7
+Topic: Handling getParcelableExtra deprecation
+================================================================
+
+PROMPT:
+getparcelableextra is showing a deprecation warning, whats the new
+way and do i need to support older versions
+
+RESPONSE (summarised):
+On API 33 (Tiramisu) and up there is a new overload that takes a
+Class as a second argument, which is type-safe. The old single-arg
+version is deprecated but still works on lower API levels, so the
+right pattern is a Build.VERSION.SDK_INT check that calls the new
+form on Tiramisu+ and falls back to the old one (with a Suppress
+annotation) below it. That keeps the warning quiet and supports the
+project's minSdk.
+
+OUTCOME:
+Used the version-checked pattern in DetailActivity.onCreate, also
+included it in the report under knowledge gap 2.
+
+================================================================
+EXCHANGE 8
+Topic: How to phrase the open issues section
+================================================================
+
+PROMPT:
+got a real bug where toggling the favourite switch doesnt push
+back to the main grid, worth being upfront about or does it look
+bad
+
+RESPONSE (summarised):
+Worth being upfront about. The spike report template explicitly
+asks for open issues and recommendations, and showing that you know
+about a limitation and have an idea of how to fix it is exactly
+what that section is for. Suggested explaining the issue briefly,
+then naming the fix (registerForActivityResult with an
+ActivityResultContract) so the reader knows you have thought about
+it. Pairing it with the ViewModel point gives the section a natural
+progression from a specific bug to a more general architectural
+improvement.
+
+OUTCOME:
+Wrote the open issues section as a specific bug, a state limitation,
+and a more open-ended scaling concern.
+
+================================================================
+EXCHANGE 9
+Topic: Quick sanity check on APA 7 referencing
+================================================================
+
+PROMPT:
+android developer pages dont show a clear author, do i cite as
+google or android developers
+
+RESPONSE (summarised):
+APA 7 prefers the actual organisation as author. Strictly speaking
+that is Google, with "Android Developers" sitting in the publisher
+slot. In practice many unit examples use "Android Developers" as
+the author for readability, and it is acceptable as long as the
+choice is consistent across all entries. Multiple works by the same
+author in the same year need a, b, c suffixes ordered alphabetically
+by title.
+
+OUTCOME:
+Used Android Developers as author across all entries with a, b, c
+suffixes.
+
+================================================================
+EXCHANGE 10
+Topic: AI acknowledgement wording
+================================================================
+
+PROMPT:
+how do i word the ai acknowledgement without overstating or
+understating it
+
+RESPONSE (summarised):
+The honest framing is to name the tool, list the categories of use
+(brainstorming structure, sanity-checking explanations, tightening
+wording), state that final code and content are your own, and
+confirm no AI text was submitted verbatim. Pointed back to the
+unit's AI policy, which requires prompts and outputs in an appendix
+when AI is used.
+
+OUTCOME:
+Wrote the acknowledgement section along those lines and compiled
+this appendix.
+
+================================================================
+END OF APPENDIX A
+================================================================
